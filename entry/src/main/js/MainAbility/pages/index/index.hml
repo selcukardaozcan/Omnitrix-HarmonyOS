@@ -1,44 +1,26 @@
-<div class="container">
-    <stack class="stack-container" style="background-color: {{stackBgColor}};">
+<div class="container" onswipe="onDialSwipe">
+    <stack class="stack-container">
 
-        <image if="{{!isSelectMode && !isIntroPlaying}}"
-               src="{{bgImageSrc}}"
+        <image src="{{bgImageSrc}}"
                class="full-layer"
                onclick="transform">
         </image>
 
-        <image-animator if="{{isIntroPlaying}}"
-                        ref="introAnimator"
-                        class="full-layer"
-                        images="{{introFrames}}"
-                        duration="800ms"
-                        iteration="1"
-                        fixedsize="true"
-                        onstop="onIntroStop">
-        </image-animator>
+        <slider if="{{isSelectMode}}"
+                ref="crownProxy"
+                class="crown-proxy"
+                min="0"
+                max="1000"
+                value="500"
+                onchange="onCrownChange">
+        </slider>
 
-        <swiper if="{{isSelectMode}}"
-                ref="alienSwiper"
-                class="swiper-box"
-                index="0"
-                loop="true"
-                vertical="false"
-                indicator="false"
-                duration="180"
-                onchange="onAlienChange"
-                onclick="transform">
-            <div class="swiper-item" for="{{(index, item) in alienList}}">
-                <image src="{{item}}" class="alien-icon"></image>
-            </div>
-        </swiper>
+        <div if="{{introStage === 1}}" class="intro-flash-in"></div>
+        <div if="{{introStage === 2}}" class="intro-flash-out"></div>
 
-        <image if="{{isSelectMode}}"
-               src="/common/images/omnitrixsecondbase_empty.png"
-               class="full-layer">
-        </image>
-
-        <div if="{{isFlashing}}" class="flash-layer" style="opacity: {{flashOpacity}};"></div>
-        <div if="{{isRecharging}}" class="recharge-layer"></div>
+        <div if="{{flashStage === 1}}" class="flash-in"></div>
+        <div if="{{flashStage === 2}}" class="flash-hold"></div>
+        <div if="{{flashStage === 3}}" class="flash-out"></div>
 
     </stack>
 </div>

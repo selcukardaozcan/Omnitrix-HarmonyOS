@@ -12,43 +12,88 @@
   height: 100%;
 }
 
-/* TAM EKRAN KATMANLAR (Arka plan, Intro, Çerçeve) */
+/* TAM EKRAN KATMAN (1:1 466x466 opak RGB - tek katman, sıfır alpha-blend) */
 .full-layer {
   width: 100%;
   height: 100%;
 }
 
-/* UZAYLILAR (Swiper) */
-.swiper-box {
+/* WATCH GT 5 DÖNER TAÇ (CROWN) GİZLİ PROXY (Yuvarlak ekran dışında 1x1 köşe) */
+.crown-proxy {
+  width: 1px;
+  height: 1px;
+  left: 0px;
+  top: 0px;
+  opacity: 0;
+}
+
+/* A1: AÇILIŞ YEŞİL ENERJİ GEÇİŞİ (Native CSS @keyframes - 0 intro karesi) */
+.intro-flash-in {
   width: 100%;
   height: 100%;
-  background-color: transparent;
+  background-color: #90da44;
+  animation-name: flashIn;
+  animation-duration: 150ms;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
 }
 
-.swiper-item {
+.intro-flash-out {
   width: 100%;
   height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background-color: #90da44;
+  animation-name: flashOut;
+  animation-duration: 220ms;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
 }
 
-/* Uzaylı Resmi (260x260 PNG ile birebir 1:1) */
-.alien-icon {
-  width: 260px;
-  height: 260px;
-}
-
-/* EFEKT KATMANLARI */
-.flash-layer {
+/* DÖNÜŞÜM EFEKT KATMANLARI (Native CSS @keyframes) */
+.flash-in {
   width: 100%;
   height: 100%;
   background-color: #00ff00;
+  animation-name: flashIn;
+  animation-duration: 250ms;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
 }
 
-.recharge-layer {
+.flash-hold {
   width: 100%;
   height: 100%;
-  background-color: #ff0000;
-  opacity: 0.2;
+  background-color: #00ff00;
+  opacity: 1;
+}
+
+.flash-out {
+  width: 100%;
+  height: 100%;
+  background-color: #00ff00;
+  animation-name: flashOut;
+  animation-duration: 450ms;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes flashIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flashOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
