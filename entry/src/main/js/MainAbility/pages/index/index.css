@@ -12,10 +12,31 @@
   height: 100%;
 }
 
-/* TAM EKRAN KATMAN (1:1 466x466 opak RGB - tek katman, sıfır alpha-blend) */
+/* TAM EKRAN KATMAN (466x466) */
 .full-layer {
   width: 100%;
   height: 100%;
+}
+
+/* KUM SAATİ DURUM RENKLERİ (omnitrix_hourglass_frame.png altında 0 KB) */
+.bg-green {
+  background-color: #90da44;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.bg-red {
+  background-color: #ff0000;
+}
+
+/* UZAYLI PENCERESİ (208x272 opak RGB, 466x466 ekranda tam merkez: 129+208+129=466, 97+272+97=466) */
+.alien-window {
+  left: 129px;
+  top: 97px;
+  width: 208px;
+  height: 272px;
 }
 
 /* WATCH GT 5 DÖNER TAÇ (CROWN) GİZLİ PROXY (Yuvarlak ekran dışında 1x1 köşe) */

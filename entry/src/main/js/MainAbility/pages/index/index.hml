@@ -1,12 +1,29 @@
 <div class="container" onswipe="onDialSwipe">
     <stack class="stack-container">
 
-        <image src="{{bgImageSrc}}"
+        <!-- KAPALI (0) / DÖNÜŞMÜŞ BEYAZ (2) / KIRMIZI ŞARJ (3): Statik renk + tek ortak kum saati çerçevesi -->
+        <div if="{{mode === 0}}" class="full-layer bg-green"></div>
+        <div if="{{mode === 2}}" class="full-layer bg-white"></div>
+        <div if="{{mode === 3}}" class="full-layer bg-red"></div>
+        <image if="{{mode !== 1}}"
+               src="/common/images/omnitrix_hourglass_frame.png"
                class="full-layer"
                onclick="transform">
         </image>
 
-        <slider if="{{isSelectMode}}"
+        <!-- UZAYLI SEÇİM EKRANI (1): Sabit elmas arka plan + 208x272 opak uzaylı penceresi -->
+        <image if="{{mode === 1}}"
+               src="/common/images/omnitrixsecond_base.png"
+               class="full-layer"
+               onclick="transform">
+        </image>
+        <image if="{{mode === 1}}"
+               src="{{alienImageSrc}}"
+               class="alien-window"
+               onclick="transform">
+        </image>
+
+        <slider if="{{mode === 1}}"
                 ref="crownProxy"
                 class="crown-proxy"
                 min="0"
