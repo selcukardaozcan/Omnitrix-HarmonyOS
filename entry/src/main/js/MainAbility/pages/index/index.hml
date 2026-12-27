@@ -1,29 +1,40 @@
 <div class="container">
-    <stack class="stack-container">
+    <stack class="stack-container" style="background-color: {{stackBgColor}};">
 
-        <image src="{{bgImageSrc}}" class="base-bg"></image>
+        <image if="{{!isSelectMode && !isIntroPlaying}}"
+               src="{{bgImageSrc}}"
+               class="full-layer"
+               onclick="transform">
+        </image>
 
-        <swiper class="swiper-box"
-                index="{{currentIndex}}"
+        <image-animator if="{{isIntroPlaying}}"
+                        ref="introAnimator"
+                        class="full-layer"
+                        images="{{introFrames}}"
+                        duration="800ms"
+                        iteration="1"
+                        fixedsize="true"
+                        onstop="onIntroStop">
+        </image-animator>
+
+        <swiper if="{{isSelectMode}}"
+                ref="alienSwiper"
+                class="swiper-box"
+                index="0"
                 loop="true"
                 vertical="false"
                 indicator="false"
-                duration="300"
-                onchange="updateIndex"
+                duration="180"
+                onchange="onAlienChange"
                 onclick="transform">
-
             <div class="swiper-item" for="{{(index, item) in alienList}}">
-                <image show="{{!isBaseMode && !isTransformed && !isRecharging && !isFlashing}}"
-                       src="{{item}}"
-                       class="alien-icon">
-                </image>
+                <image src="{{item}}" class="alien-icon"></image>
             </div>
-
         </swiper>
 
-        <image show="{{!isBaseMode && !isTransformed && !isRecharging && !isFlashing}}"
-               src="{{overlayImageSrc}}"
-               class="overlay-frame">
+        <image if="{{isSelectMode}}"
+               src="/common/images/omnitrixsecondbase_empty.png"
+               class="full-layer">
         </image>
 
         <div if="{{isFlashing}}" class="flash-layer" style="opacity: {{flashOpacity}};"></div>
