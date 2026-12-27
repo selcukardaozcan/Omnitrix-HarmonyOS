@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.example.omnitrix",
+    "bundleName": "com.selcukardaozcan.alienwatch",
     "vendor": "selcukardaozcan",
     "version": {
       "code": 1000000,
@@ -14,6 +14,7 @@
     ],
     "distro": {
       "deliveryWithInstall": true,
+      "installationFree": false,
       "moduleName": "entry",
       "moduleType": "entry"
     },
@@ -39,7 +40,7 @@
     "reqPermissions": [
       {
         "name": "ohos.permission.VIBRATE",
-        "reason": "Omnitrix haptic feedback",
+        "reason": "Haptic feedback for interactive dial and state transitions",
         "usedScene": {
           "ability": [
             ".MainAbility"

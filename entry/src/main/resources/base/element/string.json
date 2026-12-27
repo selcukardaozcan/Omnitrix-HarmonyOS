@@ -2,16 +2,19 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "module description"
+      "value": "Interactive sci-fi dial simulator for smartwatches"
     },
     {
       "name": "MainAbility_desc",
-      "value": "description"
+      "value": "Interactive sci-fi dial simulator with crown and haptic feedback"
     },
     {
       "name": "MainAbility_label",
-      "value": "label"
+      "value": "Alien Watch"
     },
-    { "name": "app_name", "value": "Omnitrix" }
+    {
+      "name": "app_name",
+      "value": "Alien Watch"
+    }
   ]
 }
